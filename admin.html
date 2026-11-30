@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fonti_nature — لوحة الإدارة</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: أداة عمل هادئة بنفس هوية المتجر
+   IDEA: دفتر المتجر — قائمة منتجات تعدّلها بلمسة
+   PICTURE: قائمة المنتجات بصورها هي الواجهة نفسها
+   COLOUR and TYPE: كريمي ووردي وأخضر من اللوقو؛ El Messiri للعناوين وTajawal للنص
+   LAYOUT: شريط علوي ← تبويبات ← قائمة ← نموذج منبثق بعمود واحد */
+:root{color-scheme:light;--bg:#f9f5f2;--ink:#352b2c;--soft:#7b6d6e;--rose:#f7e9e8;--deep:#b85d6c;--leaf:#5f8445;--line:#efe3df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0}
+.top img{height:48px;width:auto}
+@media(max-width:380px){.top img{height:36px}.top h1{font-size:17px}}
+.top h1{flex:1;margin:0;white-space:nowrap;font:600 20px 'El Messiri',Tajawal}
+.top a{color:var(--ink);font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+.mode{font-size:13px;background:#fff3d6;border:1px solid #f0dca8;color:#7a5a12;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;border-radius:10px;padding:10px;min-height:44px}
+.tabs button.on{background:var(--deep);color:#fff;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools select,.tools input{flex:1 1 160px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.btn{border:0;border-radius:12px;background:var(--deep);color:#fff;padding:12px 18px;font-weight:700;min-height:46px}
+.btn.g{background:var(--leaf)}
+.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.r{background:#fff;color:#b3261e;border:1px solid #f1c9c5;font-weight:500}
+.btn.w{width:100%}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:8px}
+.item .th{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--rose);display:grid;place-items:center}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .tx{flex:1}
+.item .tx b{display:block;font-size:15px;line-height:1.3}
+.item .tx small{color:var(--soft);font-size:13px}
+.item .tx .p{color:var(--deep);font-weight:700;font-size:14px;white-space:nowrap}
+.acts{display:flex;gap:4px;flex:none}
+.ic{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:15px}
+.ic.e{background:var(--rose);border-color:var(--rose)}
+.off{opacity:.55}
+.tag{display:inline-block;font-size:11px;border-radius:99px;padding:1px 8px;background:#eef3e8;color:var(--leaf);margin-inline-start:4px}
+.tag.no{background:#f6e2e0;color:#b3261e}
+.empty{text-align:center;color:var(--soft);padding:40px 10px}
+@media(min-width:900px){#plist,#clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#plist .empty,#clist .empty{grid-column:1/-1}#t-set{max-width:640px}}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(53,43,44,.45);display:none;align-items:flex-end;justify-content:center}
+.veil.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px 22px}
+@media(min-width:700px){.veil{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{margin:0;font:600 21px 'El Messiri',Tajawal}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pick{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed #e3cfcb;border-radius:16px;background:var(--rose);overflow:hidden;color:var(--soft);text-align:center;font-size:14px;cursor:pointer}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.chk input{width:22px;height:22px;min-height:0}
+.foot{display:flex;gap:8px;margin-top:18px}
+.foot .btn{flex:1}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;display:none;max-width:90vw}
+.toast.show{display:block}
+.login{max-width:380px;margin:8vh auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center}
+.login img{width:100%;max-width:280px}
+.login p{color:var(--soft);font-size:14px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <img src="logo.png" alt="Fonti_nature">
+  <form id="lf">
+    <label for="pw" style="text-align:start">كلمة المرور</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn w" style="margin-top:14px">دخول</button>
+  </form>
+  <p id="lmsg"></p>
+</div>
+
+<div class="wrap hide" id="app">
+  <div class="top">
+    <img src="logo.png" alt="">
+    <h1>لوحة الإدارة</h1>
+    <a href="index.html">عرض المنيو</a>
+  </div>
+  <p class="mode hide" id="modeNote">وضع المعاينة: التعديلات تُحفظ في هذا المتصفح فقط. بعد رفع الموقع على Netlify تُحفظ في السيرفر ويشوفها كل الزبائن.</p>
+  <div class="tabs" id="tabs">
+    <button class="on" data-t="prod">المنتجات</button>
+    <button data-t="cats">الأقسام</button>
+    <button data-t="set">الإعدادات</button>
+  </div>
+
+  <div id="t-prod">
+    <div class="tools">
+      <select id="fcat"></select>
+      <input id="fq" type="search" placeholder="بحث…">
+      <button class="btn g" id="addP">+ إضافة منتج</button>
+    </div>
+    <div id="plist"></div>
+  </div>
+
+  <div id="t-cats" class="hide">
+    <form class="tools" id="cf">
+      <input id="cAr" placeholder="اسم القسم بالعربي" required>
+      <input id="cEn" placeholder="Category name (English)">
+      <button class="btn g">+ إضافة قسم</button>
+    </form>
+    <div id="clist"></div>
+  </div>
+
+  <form id="t-set" class="hide">
+    <label for="sWa">رقم الواتساب لاستقبال الطلبات (مع رمز الدولة)</label>
+    <input id="sWa" inputmode="tel" placeholder="9665XXXXXXXX">
+    <div class="two">
+      <div><label for="sIg">انستقرام</label><input id="sIg" dir="ltr" placeholder="اسم الحساب"></div>
+      <div><label for="sSc">سناب شات</label><input id="sSc" dir="ltr" placeholder="اسم الحساب"></div>
+      <div><label for="sTt">تيك توك</label><input id="sTt" dir="ltr" placeholder="اسم الحساب"></div>
+    </div>
+    <div class="two">
+      <div><label for="sCur">العملة (عربي)</label><input id="sCur"></div>
+      <div><label for="sCurEn">العملة (English)</label><input id="sCurEn"></div>
+    </div>
+    <label for="sNAr">جملة تحت اللوقو (عربي)</label>
+    <input id="sNAr">
+    <label for="sNEn">جملة تحت اللوقو (English)</label>
+    <input id="sNEn">
+    <button class="btn w" style="margin-top:18px">حفظ الإعدادات</button>
+  </form>
+  <div style="height:40px"></div>
+</div>
+
+<div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="store.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), esc = Store.esc;
+let D = null, KEY = '', busy = false;
+const BADGES = { '': 'بدون', new: 'جديد', best: 'الأكثر مبيعاً', offer: 'عرض' };
+const LEAF = `<svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 34C18 24 19 14 20 6" stroke="#8fb06c" stroke-width="2" fill="none"/><path d="M20 20C10 19 6 11 8 5c8 1 12 7 12 15Z" fill="#a9c58a"/><path d="M20 26c9-2 13-9 11-14-7 1-11 6-11 14Z" fill="#8fb06c"/></svg>`;
+
+const toast = (m, ms = 2200) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); };
+const open = h => { $('#sheet').innerHTML = h; $('#veil').classList.add('show'); };
+const close = () => $('#veil').classList.remove('show');
+$('#veil').onclick = e => { if (e.target.id === 'veil') close(); };
+
+async function persist(msg = 'تم الحفظ ✓') {
+  try { await Store.save(D, KEY); toast(msg); return true; }
+  catch (e) { toast(e.message, 3500); return false; }
+}
+
+function ask(text, yes, cb) {
+  open(`<h2>تأكيد</h2><p>${esc(text)}</p><div class="foot"><button class="btn l" id="no">إلغاء</button><button class="btn r" id="yes">${esc(yes)}</button></div>`);
+  $('#no').onclick = close; $('#yes').onclick = () => { close(); cb(); };
+}
+
+/* ---------- المنتجات ---------- */
+const catName = id => (D.categories.find(c => c.id === id) || {}).ar || 'بدون قسم';
+function renderProducts() {
+  const fc = $('#fcat').value || 'all', k = $('#fq').value.trim().toLowerCase();
+  $('#fcat').innerHTML = `<option value="all">كل الأقسام (${D.products.length})</option>` + D.categories.map(c => `<option value="${esc(c.id)}">${esc(c.ar)} (${D.products.filter(p => p.cat === c.id).length})</option>`).join('');
+  $('#fcat').value = D.categories.some(c => c.id === fc) ? fc : 'all';
+  const list = D.products.filter(p => ($('#fcat').value === 'all' || p.cat === $('#fcat').value) && (!k || (p.ar + ' ' + p.en).toLowerCase().includes(k)));
+  $('#plist').innerHTML = list.length ? list.map(p => { const u = Store.safeImg(p.img); return `
+    <div class="item ${p.avail === false ? 'off' : ''}">
+      <div class="th">${u ? `<img src="${esc(u)}" alt="">` : LEAF}</div>
+      <div class="tx"><b>${esc(p.ar || p.en)}</b>
+        <span class="p">${esc(p.price)} ${esc(D.settings.currency)}</span>${+p.old > +p.price ? ` <small><s>${esc(p.old)}</s></small>` : ''}
+        <br><small>${esc(catName(p.cat))}</small>${p.badge ? `<span class="tag">${esc(BADGES[p.badge] || '')}</span>` : ''}${p.avail === false ? '<span class="tag no">غير متوفر</span>' : ''}</div>
+      <div class="acts">
+        <button class="ic" data-up="${esc(p.id)}" title="رفع للأعلى" aria-label="رفع للأعلى">▲</button>
+        <button class="ic e" data-ed="${esc(p.id)}" title="تعديل" aria-label="تعديل">✎</button>
+      </div>
+    </div>`; }).join('') : `<p class="empty">لا توجد منتجات هنا بعد — اضغط «إضافة منتج»</p>`;
+}
+
+function editProduct(id) {
+  if (!D.categories.length) { toast('أضف قسماً أولاً من تبويب الأقسام'); return; }
+  const p = D.products.find(x => x.id === id) || { id: '', cat: $('#fcat').value !== 'all' ? $('#fcat').value : D.categories[0].id, ar: '', en: '', dAr: '', dEn: '', price: '', old: '', badge: '', img: '', avail: true };
+  let img = p.img;
+  const u = Store.safeImg(img);
+  open(`<form id="pf">
+    <div class="shead"><h2>${p.id ? 'تعديل منتج' : 'منتج جديد'}</h2><button type="button" class="ic" id="px" aria-label="إغلاق">×</button></div>
+    <label>صورة المنتج</label>
+    <div class="pick" id="pick">${u ? `<img src="${esc(u)}" alt="">` : ''}<span id="pickT">${u ? '' : 'اضغط لاختيار صورة من الجوال'}</span><input type="file" id="pimg" accept="image/*"></div>
+    ${u ? '<button type="button" class="btn l w" id="rmimg" style="margin-top:8px">إزالة الصورة</button>' : ''}
+    <div class="two">
+      <div><label for="pAr">الاسم بالعربي *</label><input id="pAr" required value="${esc(p.ar)}"></div>
+      <div><label for="pEn">Name (English)</label><input id="pEn" dir="ltr" value="${esc(p.en)}"></div>
+      <div><label for="pPr">السعر *</label><input id="pPr" type="number" inputmode="decimal" step="0.01" min="0" required value="${esc(p.price)}"></div>
+      <div><label for="pOld">السعر قبل الخصم (اختياري)</label><input id="pOld" type="number" inputmode="decimal" step="0.01" min="0" value="${+p.old ? esc(p.old) : ''}"></div>
+      <div><label for="pCat">القسم</label><select id="pCat">${D.categories.map(c => `<option value="${esc(c.id)}" ${c.id === p.cat ? 'selected' : ''}>${esc(c.ar)}</option>`).join('')}</select></div>
+      <div><label for="pBd">شارة</label><select id="pBd">${Object.entries(BADGES).map(([k, v]) => `<option value="${k}" ${k === (p.badge || '') ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+    </div>
+    <label for="pdAr">الوصف بالعربي</label><textarea id="pdAr">${esc(p.dAr)}</textarea>
+    <label for="pdEn">Description (English)</label><textarea id="pdEn" dir="ltr">${esc(p.dEn)}</textarea>
+    <label class="chk"><input type="checkbox" id="pAv" ${p.avail !== false ? 'checked' : ''}> متوفر للبيع</label>
+    <div class="foot">${p.id ? '<button type="button" class="btn r" id="pdel">حذف</button>' : ''}<button class="btn g" id="psave">حفظ المنتج</button></div>
+  </form>`);
+  $('#px').onclick = close;
+  if ($('#rmimg')) $('#rmimg').onclick = () => { img = ''; $('#pick').querySelector('img')?.remove(); $('#pickT').textContent = 'اضغط لاختيار صورة من الجوال'; $('#rmimg').remove(); };
+  $('#pimg').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    $('#pickT').textContent = 'جارِ رفع الصورة…'; $('#psave').disabled = true;
+    try {
+      img = await Store.upload(f, KEY);
+      $('#pick').querySelector('img')?.remove();
+      const im = document.createElement('img'); im.src = Store.safeImg(img); $('#pick').prepend(im); $('#pickT').textContent = '';
+    } catch (err) { $('#pickT').textContent = err.message; }
+    $('#psave').disabled = false;
+  };
+  if ($('#pdel')) $('#pdel').onclick = () => ask(`حذف «${p.ar}» نهائياً؟`, 'حذف', async () => { D.products = D.products.filter(x => x.id !== p.id); await persist('تم الحذف'); renderProducts(); });
+  $('#pf').onsubmit = async e => {
+    e.preventDefault(); if (busy) return; busy = true;
+    const n = { id: p.id || Store.uid(), cat: $('#pCat').value, ar: $('#pAr').value.trim(), en: $('#pEn').value.trim(), dAr: $('#pdAr').value.trim(), dEn: $('#pdEn').value.trim(),
+      price: +$('#pPr').value || 0, old: +$('#pOld').value || 0, badge: $('#pBd').value, img, avail: $('#pAv').checked };
+    const i = D.products.findIndex(x => x.id === n.id);
+    const before = JSON.stringify(D.products);
+    if (i >= 0) D.products[i] = n; else D.products.unshift(n);
+    if (await persist()) { close(); renderProducts(); } else D.products = JSON.parse(before);
+    busy = false;
+  };
+}
+
+$('#plist').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ed) editProduct(b.dataset.ed);
+  if (b.dataset.up) {
+    const i = D.products.findIndex(p => p.id === b.dataset.up);
+    const j = D.products.slice(0, i).map((p, k) => [p, k]).reverse().find(([p]) => p.cat === D.products[i].cat)?.[1];
+    if (j === undefined) return toast('المنتج أول القسم');
+    [D.products[i], D.products[j]] = [D.products[j], D.products[i]];
+    renderProducts(); await persist('تم تغيير الترتيب');
+  }
+};
+$('#addP').onclick = () => editProduct('');
+$('#fcat').onchange = renderProducts;
+$('#fq').oninput = renderProducts;
+
+/* ---------- الأقسام ---------- */
+function renderCats() {
+  $('#clist').innerHTML = D.categories.length ? D.categories.map((c, i) => `
+    <div class="item"><div class="tx"><b>${esc(c.ar)}</b><small>${esc(c.en || '—')} · ${D.products.filter(p => p.cat === c.id).length} منتج</small></div>
+    <div class="acts"><button class="ic" data-cu="${i}" aria-label="رفع">▲</button><button class="ic e" data-ce="${i}" aria-label="تعديل">✎</button><button class="ic" data-cd="${i}" aria-label="حذف" style="color:#b3261e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>`).join('')
+    : '<p class="empty">لا توجد أقسام بعد</p>';
+}
+$('#cf').onsubmit = async e => {
+  e.preventDefault();
+  D.categories.push({ id: Store.uid(), ar: $('#cAr').value.trim(), en: $('#cEn').value.trim() });
+  $('#cf').reset(); renderCats(); await persist('تمت إضافة القسم');
+};
+$('#clist').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cu) { const i = +b.dataset.cu; if (!i) return; [D.categories[i - 1], D.categories[i]] = [D.categories[i], D.categories[i - 1]]; renderCats(); persist('تم تغيير الترتيب'); }
+  if (b.dataset.ce) {
+    const c = D.categories[+b.dataset.ce];
+    open(`<form id="ef"><div class="shead"><h2>تعديل القسم</h2><button type="button" class="ic" id="ex">×</button></div>
+      <label>الاسم بالعربي</label><input id="eAr" required value="${esc(c.ar)}"><label>English name</label><input id="eEn" dir="ltr" value="${esc(c.en)}">
+      <div class="foot"><button class="btn g">حفظ</button></div></form>`);
+    $('#ex').onclick = close;
+    $('#ef').onsubmit = async ev => { ev.preventDefault(); c.ar = $('#eAr').value.trim(); c.en = $('#eEn').value.trim(); close(); renderCats(); await persist(); };
+  }
+  if (b.dataset.cd) {
+    const c = D.categories[+b.dataset.cd], n = D.products.filter(p => p.cat === c.id).length;
+    if (n) return toast(`انقل أو احذف ${n} منتج من هذا القسم أولاً`, 3200);
+    ask(`حذف قسم «${c.ar}»؟`, 'حذف', async () => { D.categories = D.categories.filter(x => x !== c); renderCats(); await persist('تم الحذف'); });
+  }
+};
+
+/* ---------- الإعدادات ---------- */
+const SF = { sWa: 'whatsapp', sIg: 'instagram', sSc: 'snapchat', sTt: 'tiktok', sCur: 'currency', sCurEn: 'currencyEn', sNAr: 'noticeAr', sNEn: 'noticeEn' };
+function renderSet() { for (const [id, k] of Object.entries(SF)) $('#' + id).value = D.settings[k] || ''; }
+$('#t-set').onsubmit = async e => { e.preventDefault(); for (const [id, k] of Object.entries(SF)) D.settings[k] = $('#' + id).value.trim(); await persist('تم حفظ الإعدادات'); };
+
+/* ---------- التبويبات والدخول ---------- */
+$('#tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of $('#tabs').children) x.classList.toggle('on', x === b);
+  for (const t of ['prod', 'cats', 'set']) $('#t-' + t).classList.toggle('hide', t !== b.dataset.t);
+};
+function start() {
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+  $('#modeNote').classList.toggle('hide', Store.mode === 'server');
+  renderProducts(); renderCats(); renderSet();
+}
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); const k = $('#pw').value;
+  $('#lmsg').textContent = 'جارِ التحقق…';
+  if (await Store.login(k)) { KEY = k; try { sessionStorage.setItem('fonti_k', k); } catch (er) {} start(); }
+  else $('#lmsg').textContent = 'كلمة المرور غير صحيحة';
+};
+
+Store.load().then(async d => {
+  D = d;
+  if (Store.mode !== 'server') $('#lmsg').textContent = 'وضع المعاينة — كلمة المرور: admin';
+  let k = ''; try { k = sessionStorage.getItem('fonti_k') || ''; } catch (e) {}
+  if (k && await Store.login(k)) { KEY = k; start(); }
+});
+}
+</script>
+</body>
+</html>
