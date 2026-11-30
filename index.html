@@ -62,8 +62,9 @@ html[lang=en] .sec-h{font:600 28px/1.2 'Dancing Script',cursive}
 .price s{font-size:13px;color:var(--soft);white-space:nowrap}
 .empty{text-align:center;color:var(--soft);padding:50px 10px}
 
-footer{margin-top:40px;padding:28px 16px 110px;text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
-footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+footer{margin-top:32px;padding:28px 16px;text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+body.cart footer{padding-bottom:100px}
 footer .links a{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#fdf1f1;border:1px solid #ecdcd8;box-shadow:0 4px 14px rgba(184,93,108,.08);transition:transform .2s,box-shadow .2s}
 footer .links a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(184,93,108,.16)}
 footer .links a[aria-disabled]{cursor:default}
@@ -130,6 +131,7 @@ footer .links svg{width:30px;height:30px}
 <button class="fab" id="fab" type="button"><span><span class="n" id="fabN">0</span> <span id="fabL">عرض السلة</span></span><b id="fabT"></b></button>
 <div class="veil" id="veil"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
+<script>if (location.hash === "#admin") location.replace("admin.html");</script>
 <script src="store.js"></script>
 <script>
 {
@@ -197,7 +199,7 @@ function fab() {
   const t = T[lang], ids = Object.keys(cart).filter(id => D.products.some(p => p.id === id));
   const n = ids.reduce((a, id) => a + cart[id], 0);
   const sum = ids.reduce((a, id) => a + cart[id] * (+D.products.find(p => p.id === id).price || 0), 0);
-  $('#fab').classList.toggle('show', n > 0);
+  $('#fab').classList.toggle('show', n > 0); document.body.classList.toggle('cart', n > 0);
   $('#fabN').textContent = n; $('#fabL').textContent = t.cart; $('#fabT').innerHTML = money(sum);
 }
 
@@ -245,7 +247,14 @@ $('#veil').onclick = e => { if (e.target.id === 'veil') close(); };
 document.onkeydown = e => { if (e.key === 'Escape') close(); };
 $('#lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('fonti_lang', lang); } catch (e) {} chrome(); render(); };
 
-Store.load().then(d => { D = d; chrome(); render(); });
+// تحديث تلقائي: أي تعديل من لوحة الإدارة يظهر للعميل بدون ما يحدّث الصفحة
+let sig = '';
+const apply = d => { const k = JSON.stringify(d); if (k === sig) return; sig = k; D = d; chrome(); render(); };
+const refresh = () => Store.load().then(apply).catch(() => {});
+refresh();
+setInterval(() => { if (!document.hidden) refresh(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+window.addEventListener('storage', e => { if (e.key === 'fonti_menu_v1') refresh(); });
 }
 </script>
 </body>
